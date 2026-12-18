@@ -1,7 +1,8 @@
 # Murshidi AI - Plan for Graduation Project 1 (to 15 Jan 2027)
 
-Scope of Project 1 only: **Introduction, Related Work, Methodology** (+ a small prototype / proof of concept that supports the methodology).
-Results, Conclusion and full implementation belong to Project 2. Dates match Form_02.
+**Required deliverable for Project 1: exactly 3 chapters - 1. Introduction, 2. Related Works, 3. Methodology.**
+Everything else (results, conclusion, remaining sections, full implementation) is delivered in Project 2.
+The prototype and the proof of concept are *supporting material* for the Methodology chapter: do them only as far as they strengthen the chapter, never at the cost of writing it. Dates match Form_02.
 
 ## Start here (first 72 hours, before 22 Dec)
 
@@ -19,9 +20,9 @@ Results, Conclusion and full implementation belong to Project 2. Dates match For
 |---|---|---|
 | **22 Dec** (Analysis) | Introduction v1, paper table, PoC result, lecture permission | Research question and contribution stated in 2 sentences; PoC number exists (even if bad) |
 | **29 Dec** (Design) | Related Work v1; architecture (docs/architecture.md) frozen; rule-engine data model; DB schema | Every Methodology section has a diagram or table; no open design question |
-| **7 Jan** (Methodology) | Methodology chapter full draft; prototype (planner + lecture viewer demo); PoC repeated on 2 lectures | Supervisor can read the chapter without asking what a box means |
-| **12 Jan** (Verification) | Supervisor feedback fixed; first check of methodology (WER on a sample, 5-10 rule test cases) | Numbers are in a table, not promised |
-| **15 Jan** (Delivery) | Report (3 chapters) + slides + demo | Rehearsed 2 times |
+| **7 Jan** (Methodology) | Methodology chapter full draft (optional if time: small prototype, PoC on 2 lectures) | Supervisor can read the chapter without asking what a box means |
+| **12 Jan** (Verification) | Supervisor feedback fixed in all 3 chapters; consistency pass (terms, figures, citations) | The three chapters read as one document |
+| **15 Jan** (Delivery) | **Report: Introduction, Related Works, Methodology** + slides | Rehearsed 2 times |
 
 ## Who owns which chapter section
 - **Hesham:** Related Work; evaluation metrics (WER, faithfulness, recall@k).
@@ -30,6 +31,7 @@ Results, Conclusion and full implementation belong to Project 2. Dates match For
 - **Zaid:** Methodology - system architecture, data layer; prototype; repo and report template.
 
 ## What to cut if time runs out (in this order)
+0. Prototype and extra PoC runs (supporting material only).
 1. Voice assistant (move to Project 2).
 2. Career Pathfinder depth: keep 1 path (Data Engineer).
 3. Adaptive learning beyond simple per-topic scores.
