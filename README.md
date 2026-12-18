@@ -3,7 +3,7 @@
 **An intelligent platform for academic planning, lecture understanding, and career guidance.**
 منصة ذكية للتخطيط الأكاديمي وفهم المحاضرات وتوجيه المسارات المهنية.
 
-Graduation project — B.Sc. Data Science & Artificial Intelligence, Amman Arab University (2025/2026).
+Graduation project — B.Sc. Data Science & Artificial Intelligence, Amman Arab University (2026/2027).
 Supervisor: Dr. Hossam Almahasneh.
 
 ## What it does
