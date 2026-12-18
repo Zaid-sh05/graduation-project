@@ -6,7 +6,11 @@
 3. **One backend, one database, one worker:** fewest moving parts for a 4-person team.
 4. **Local-first demo:** the whole system runs on one machine with `docker compose`; hosted mode is optional.
 
-## Diagram
+![Architecture diagram](diagrams/architecture.png)
+
+Source: `tools/make_architecture_diagram.py` generates `diagrams/architecture.html` (open in a browser; follows light/dark theme).
+
+## Diagram (Mermaid, same content)
 
 ```mermaid
 flowchart TB
