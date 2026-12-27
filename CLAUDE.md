@@ -12,6 +12,7 @@ Reply to the user in Arabic.
 - `filled-reports/` completed forms/reports
 - `raw-reports-and-weekly-followup/` blank forms (Form_03, 04, 09, 11 still to fill)
 - `prototype/` React/Vite demo
+- `lab/` experiment scripts (Whisper benchmark, installer); data stays outside git
 - `tools/` python-docx scripts used to fill the forms (reuse for the remaining forms)
 
 ## Form-filling rules
@@ -21,5 +22,6 @@ Reply to the user in Arabic.
 - Dates written in Arabic month names (numeric dates flip in RTL).
 
 ## Status
-Done: Form_01, Form_02, Report 2. Remaining: Form_03, 04, 09, 11.
+**Read `docs/HANDOFF.md` first** (latest progress, decisions, open items). Defence 2027-01-09.
+Done: Form_01, Form_02, Form_03 (week 10, pending attendance/feedback), Report 2. Remaining: Form_04, 09, 11.
 Local source folder: Desktop\Murshidi AI\Murshidi Graduation Project.

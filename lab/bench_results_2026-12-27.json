@@ -1,0 +1,68 @@
+[
+ {
+  "model": "small",
+  "video": "v1",
+  "audio_s": 437,
+  "time_s": 84.2,
+  "rtf": 0.193,
+  "ar": 4599,
+  "latin": 219,
+  "cjk": 0,
+  "load_s": 8.8
+ },
+ {
+  "model": "small",
+  "video": "v2",
+  "audio_s": 600,
+  "time_s": 67.0,
+  "rtf": 0.112,
+  "ar": 4605,
+  "latin": 92,
+  "cjk": 6,
+  "load_s": 8.8
+ },
+ {
+  "model": "small",
+  "video": "v3",
+  "audio_s": 600,
+  "time_s": 83.4,
+  "rtf": 0.139,
+  "ar": 5088,
+  "latin": 1,
+  "cjk": 0,
+  "load_s": 8.8
+ },
+ {
+  "model": "medium",
+  "video": "v1",
+  "audio_s": 437,
+  "time_s": 103.0,
+  "rtf": 0.236,
+  "ar": 4330,
+  "latin": 951,
+  "cjk": 0,
+  "load_s": 131.0
+ },
+ {
+  "model": "medium",
+  "video": "v2",
+  "audio_s": 600,
+  "time_s": 73.6,
+  "rtf": 0.123,
+  "ar": 4847,
+  "latin": 118,
+  "cjk": 0,
+  "load_s": 131.0
+ },
+ {
+  "model": "medium",
+  "video": "v3",
+  "audio_s": 600,
+  "time_s": 189.8,
+  "rtf": 0.316,
+  "ar": 4281,
+  "latin": 156,
+  "cjk": 1,
+  "load_s": 131.0
+ }
+]
