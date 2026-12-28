@@ -59,6 +59,6 @@ Scripts: `lab/prelim/` (copy to `C:\GP-Lab`, same layout as `lab/README.md`). Or
 
 - Done: seeded 3-min gold windows (seed 2026) for v1, v2, v3; slide OCR (GPU build of torch is required, CPU takes ~30 s/frame); all systems run (A, A+, G, B, C, E and D at tau 0.2/0.3/0.4, qwen3 4B Q4).
 - Waiting on people: hand-corrected `GOLD_correct_here` column in `vN_gold.csv` (v1 Hesham, v2 Ibraheem, v3 Zaid) and `questions.csv` (q_id,video,lang,question,gold_rows).
-- Descriptive finding (no gold needed): with the 4B model the gate applies almost nothing (1 of 31 proposed edits in E@0.3); most proposed edits are Arabic-to-Arabic rewrites with no Latin term, which the gate abstains on. The 4B model also translated Arabic into English until the prompt forbade it (outputs are now checked; 4 rejected).
+- Descriptive finding (no gold needed): with the 4B model the gate applies almost nothing (1 of 31 proposed edits in E@0.3); most proposed edits are Arabic-to-Arabic rewrites with no Latin term, which the gate abstains on. The 4B model also translated Arabic into English until the prompt forbade it (outputs are now checked; 2 rejected across all 208 rows).
 - Not yet done: a 7B model arm (qwen2.5:7b, fits only if peak VRAM <= 5.5 GB), A-turbo arm, sampled-decode disagreement for weak spans, perceptual-hash slide alignment (time-window alignment is used because no slide files exist for these videos).
 - Do not commit: `gold/`, `runs/`, `slides/`, `videos/` (lecture content).
