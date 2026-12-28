@@ -1,118 +1,126 @@
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Polygon, FancyArrowPatch, Rectangle
+from matplotlib.patches import FancyBboxPatch, Polygon, FancyArrowPatch, Rectangle, Ellipse
 plt.rcParams['font.family'] = 'DejaVu Sans'
-BLUE=('#E3EBF8','#3B6FD4'); ORG=('#FBE6D6','#D9741F'); GRN=('#DDF0E4','#2E9E5B'); GRY=('#EDEDED','#6B6B6B'); WHT=('#FFFFFF','#6B6B6B')
-TXT='#111111'; ARR='#555555'
+INK='#1B1B1B'; EDGE='#5B6573'; ARR='#4A4A4A'
+BLUE=('#E4ECF9','#3B6FD4'); ORG=('#FCE8D8','#D9741F'); GRN=('#DFF1E6','#2E9E5B'); GRY=('#EFEFEF','#7A7A7A'); WHT=('#FFFFFF','#7A7A7A')
+OUT='C:/GP-Lab/doc/'
 
-def canvas(w, h):
-    fig = plt.figure(figsize=(w, h), dpi=300, facecolor='white')
-    ax = fig.add_axes([0.01, 0.01, 0.98, 0.98]); ax.set_xlim(0, 100); ax.set_ylim(0, 100); global SCALE; SCALE=h*72/100; ax.axis('off')
-    ax.add_patch(Rectangle((0,0),100,100, fc='white', ec='#9A9A9A', lw=0.8, zorder=0))
-    return fig, ax
-
-def box(ax, x, y, w, h, title, sub='', c=BLUE, fs=6.8, lw=1.0, bold=True, ls='-'):
-    ax.add_patch(FancyBboxPatch((x,y), w, h, boxstyle='round,pad=0.0,rounding_size=1.2', fc=c[0], ec=c[1], lw=lw, ls=ls, zorder=2))
-    if sub:
-        ax.text(x+w/2, y+h-1.6*(4.0/SCALE)*2.2, title, ha='center', va='top', fontsize=fs, fontweight='bold' if bold else 'normal', color=TXT, zorder=3, linespacing=1.15)
-        ax.text(x+w/2, y+h-1.6*(4.0/SCALE)*2.2-fs*1.35*(title.count(chr(10))+1)/SCALE, sub, ha='center', va='top', fontsize=fs-1.0, color=TXT, zorder=3, linespacing=1.25)
-    else:
-        ax.text(x+w/2, y+h/2, title, ha='center', va='center', fontsize=fs, fontweight='bold' if bold else 'normal', color=TXT, zorder=3, linespacing=1.2)
-
-def arrow(ax, p, q, rad=0.0, col=ARR, lw=1.0, ls='-'):
-    ax.add_patch(FancyArrowPatch(p, q, arrowstyle='-|>', mutation_scale=7, lw=lw, color=col, ls=ls, connectionstyle=f'arc3,rad={rad}', zorder=1))
-
-def label(ax, x, y, s, fs=5.8, ha='center', col=TXT, it=False, bold=False):
-    ax.text(x, y, s, ha=ha, va='center', fontsize=fs, color=col, style='italic' if it else 'normal', fontweight='bold' if bold else 'normal', zorder=4)
-
-def diamond(ax,cx,cy,w,h,text,c=ORG,fs=6.2):
+def canvas(DW,DH,w_in=6.5):
+    fig=plt.figure(figsize=(w_in,w_in*DH/DW),dpi=300,facecolor='white')
+    ax=fig.add_axes([0,0,1,1]); ax.set_xlim(0,DW); ax.set_ylim(0,DH); ax.axis('off')
+    ax.add_patch(Rectangle((0.4,0.4),DW-0.8,DH-0.8,fc='white',ec='#B0B0B0',lw=0.8,zorder=0))
+    return fig,ax
+def box(ax,x,y,w,h,txt,c=BLUE,fs=7.5,bold=True,lw=1.1,ls='-',r=3):
+    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle=f'round,pad=0,rounding_size={r}',fc=c[0],ec=c[1],lw=lw,ls=ls,zorder=2))
+    ax.text(x+w/2,y+h/2,txt,ha='center',va='center',fontsize=fs,fontweight='bold' if bold else 'normal',color=INK,zorder=3,linespacing=1.25)
+def arrow(ax,p,q,lw=1.1,col=ARR,ls='-',rad=0):
+    ax.add_patch(FancyArrowPatch(p,q,arrowstyle='-|>',mutation_scale=8,lw=lw,color=col,ls=ls,connectionstyle=f'arc3,rad={rad}',shrinkA=0,shrinkB=0,zorder=1))
+def line(ax,pts,col=ARR,lw=1.1,ls='-'):
+    ax.plot([p[0] for p in pts],[p[1] for p in pts],color=col,lw=lw,ls=ls,zorder=1,solid_capstyle='butt')
+def elbow(ax,pts,col=ARR,lw=1.1,ls='-'):
+    line(ax,pts[:-1],col,lw,ls); arrow(ax,pts[-2],pts[-1],lw,col,ls)
+def txt(ax,x,y,s,fs=7,ha='center',col=INK,it=False,b=False):
+    ax.text(x,y,s,ha=ha,va='center',fontsize=fs,color=col,style='italic' if it else 'normal',fontweight='bold' if b else 'normal',zorder=4)
+def diamond(ax,cx,cy,w,h,s,c=ORG,fs=7.2):
     ax.add_patch(Polygon([(cx,cy+h/2),(cx+w/2,cy),(cx,cy-h/2),(cx-w/2,cy)],closed=True,fc=c[0],ec=c[1],lw=1.2,zorder=2))
-    ax.text(cx,cy,text,ha='center',va='center',fontsize=fs,color=TXT,zorder=3,linespacing=1.2)
-# ---------- Figure 1 ----------
+    ax.text(cx,cy,s,ha='center',va='center',fontsize=fs,fontweight='bold',color=INK,zorder=3,linespacing=1.2)
+
+
 def fig1():
-    W,H=6.5,3.6; fig,ax=canvas(W,H); T=100
-    label(ax,50,95,'CRISP-DM (adapted) for the data and AI work, inside two-week software sprints',fs=7.4,bold=True)
-    names=[('Business\nunderstanding','Objectives, RQs,\nsuccess criteria'),('Data\nunderstanding','Pilot lectures, EDA,\nstudy plan, ESCO'),('Data\npreparation','Normalisation, glossary,\nsegmenter, split'),
-           ('Modelling','ASR, correction,\nretrieval, rules'),('Evaluation','Protocol, metrics,\nerror analysis'),('Deployment','docker compose\ndemo, user trial')]
-    bw,bh,gap=14.0,26,2.6; x0=2.2; y=62
-    xs=[x0+i*(bw+gap) for i in range(6)]
-    for i,(t,sb) in enumerate(names):
-        box(ax,xs[i],y,bw,bh,t,sb,BLUE,fs=6.4)
+    DW,DH=150,92; f,ax=canvas(DW,DH)
+    names=['Business\nunderstanding','Data\nunderstanding','Data\npreparation','Modeling','Evaluation','Deployment']
+    bw,bh,g=18.5,24,5.6; x0=(DW-(6*bw+5*g))/2; y=56
+    xs=[x0+i*(bw+g) for i in range(6)]
+    for i,n in enumerate(names):
+        box(ax,xs[i],y,bw,bh,n,BLUE,fs=6.5)
         if i<5: arrow(ax,(xs[i]+bw,y+bh/2),(xs[i+1],y+bh/2))
-    arrow(ax,(xs[4]+bw/2,y),(xs[3]+bw/2,y),rad=-0.6)
-    arrow(ax,(xs[4]+bw/2-3,y),(xs[2]+bw/2,y),rad=-0.45)
-    label(ax,(xs[2]+xs[4])/2+bw/2,y-17,'if term error or harmful edits stay high, go back',fs=5.6,it=True)
-    ys=33
-    ax.add_patch(Rectangle((2.2,ys),xs[3]+bw*0.55-2.2,9,fc=BLUE[0],ec=BLUE[1],lw=0.8,zorder=1))
-    ax.add_patch(Rectangle((xs[3]+bw*0.55,ys),98-(xs[3]+bw*0.55),9,fc='#F2F2F2',ec='#6B6B6B',lw=0.8,zorder=1))
-    label(ax,(2.2+xs[3]+bw*0.55)/2,ys+4.5,'Graduation Project 1: design, pilot, protocol',fs=6.0,bold=True)
-    label(ax,(xs[3]+bw*0.55+98)/2,ys+4.5,'Graduation Project 2: full runs',fs=6.0,bold=True)
-    label(ax,2.5,25,'Software lifecycle (planner, API, worker, UI)',fs=6.4,ha='left',bold=True)
-    sw=(95.6-5*1.2)/6
-    for i in range(6): box(ax,2.2+i*(sw+1.2),11,sw,10,f'Sprint {i+1}','',GRY,fs=6.3,bold=False)
-    label(ax,50,4.5,'Every experiment is one YAML record (model revision, seed, prompt hash, data manifest hash) appended to results.csv.',fs=5.5,it=True)
-    fig.savefig('C:/GP-Lab/doc/fig1.png'); plt.close(fig)
+    yb=y-6
+    line(ax,[(xs[4]+bw/2+3,y),(xs[4]+bw/2+3,yb),(xs[3]+bw/2,yb)]); arrow(ax,(xs[3]+bw/2,yb),(xs[3]+bw/2,y))
+    line(ax,[(xs[4]+bw/2-3,y),(xs[4]+bw/2-3,yb-5),(xs[2]+bw/2,yb-5)]); arrow(ax,(xs[2]+bw/2,yb-5),(xs[2]+bw/2,y))
+    yp=26
+    ax.add_patch(Rectangle((xs[0],yp),xs[3]+bw*0.5-xs[0]-1,9,fc=BLUE[0],ec=BLUE[1],lw=1,zorder=1))
+    ax.add_patch(Rectangle((xs[3]+bw*0.5+1,yp),xs[5]+bw-(xs[3]+bw*0.5+1),9,fc=GRY[0],ec=GRY[1],lw=1,zorder=1))
+    txt(ax,(xs[0]+xs[3]+bw*0.5)/2,yp+4.5,'Graduation Project 1',fs=7.2,b=True); txt(ax,(xs[3]+bw*0.5+xs[5]+bw)/2,yp+4.5,'Graduation Project 2',fs=7.2,b=True)
+    ys=5; sw=(6*bw+5*g-5*3)/6
+    for i in range(6): box(ax,xs[0]+i*(sw+3),ys,sw,10,f'Sprint {i+1}',GRY,fs=6.8,bold=False,r=2)
+    txt(ax,xs[0],ys+15.5,'Two-week software sprints',fs=6.6,ha='left',it=True)
+    f.savefig(OUT+'fig1.png'); plt.close(f)
 
-# ---------- Figure 3 ----------
+def fig2():
+    DW,DH=130,72; f,ax=canvas(DW,DH)
+    lect=[('L1','P1','dev'),('L2','P1','dev'),('L3','P2','dev'),('L4','P2','test'),('L5','P3','test'),('L6','P3','test'),('L7','P4','test'),('L8','P4','test')]
+    bw,g=11,2.4; x0=(DW-(8*bw+7*g))/2+6; y=38
+    for i,(l,p,s) in enumerate(lect):
+        x=x0+i*(bw+g); box(ax,x,y,bw,14,l,BLUE if s=='dev' else ORG,fs=7.8)
+        txt(ax,x+bw/2,y-6,p,fs=7.2)
+    txt(ax,x0-3,y-6,'lecturer',fs=6.6,ha='right',it=True); txt(ax,x0-3,y+7,'lecture',fs=6.6,ha='right',it=True)
+    xd0=x0; xd1=x0+3*bw+2*g; xt0=x0+3*(bw+g); xt1=x0+8*bw+7*g
+    line(ax,[(xd0,y+19),(xd1,y+19)],col=BLUE[1],lw=1.8); txt(ax,(xd0+xd1)/2,y+25,'development',fs=7.2,b=True,col=BLUE[1])
+    line(ax,[(xt0,y+19),(xt1,y+19)],col=ORG[1],lw=1.8); txt(ax,(xt0+xt1)/2,y+25,'test',fs=7.2,b=True,col=ORG[1])
+    xu0=x0+4*(bw+g)
+    line(ax,[(xu0,y-12),(xt1,y-12)],col=ORG[1],lw=1.2,ls=(0,(3,2))); txt(ax,(xu0+xt1)/2,y-17,'unseen lecturers',fs=6.8,it=True,col=ORG[1])
+    box(ax,10,3,50,11,'Glossary of lecture i: its own slides',GRN,fs=6.8)
+    box(ax,76,3,44,11,'Gold transcript of lecture i',GRY,fs=6.8)
+    arrow(ax,(76,8.5),(60.6,8.5),col='#C0392B',lw=1.3)
+    ax.plot([66,70],[5.6,11.4],color='#C0392B',lw=1.8,zorder=5); ax.plot([66,70],[11.4,5.6],color='#C0392B',lw=1.8,zorder=5)
+    f.savefig(OUT+'fig2.png'); plt.close(f)
+
 def fig3():
-    W,H=6.5,3.9; fig,ax=canvas(W,H); T=100
-    label(ax,50,96,'Lecture-processing pipeline (GPU worker); the research module is outlined in orange',fs=7.2,bold=True)
-    bh=17
-    box(ax,3,60,19,bh,'1 Poll job','jobs table,\nevery 5 s, outbound',BLUE)
-    box(ax,30,60,19,bh,'2 FFmpeg','16 kHz mono audio,\nframes',BLUE)
-    box(ax,60,72,34,15,'3 faster-whisper','words + probability, sampled alternatives',BLUE,fs=6.4)
-    box(ax,60,51,34,15,'4 + 5 Slide text','scene detect, then PPTX/PDF text or OCR',BLUE,fs=6.4)
-    arrow(ax,(22,68.5),(30,68.5)); arrow(ax,(49,70),(60,79.5)); arrow(ax,(49,67),(60,58.5))
-    label(ax,54.5,86,'parallel',fs=5.6,it=True)
-    ax.plot([94,97.5],[79.5,79.5],color=ARR,lw=1.0,zorder=1); ax.plot([97.5,97.5],[79.5,48],color=ARR,lw=1.0,zorder=1); ax.plot([97.5,91],[48,48],color=ARR,lw=1.0,zorder=1); arrow(ax,(91,48),(91,43.2))
-    ax.plot([77,77],[51,44],color=ARR,lw=1.0,zorder=1); arrow(ax,(77,44),(77,43.2))
-    box(ax,77,26,19,17,'6a Candidates','LLM proposals +\nglossary matches',ORG,lw=1.8)
-    box(ax,52,26,19,17,'6b Evidence gate','apply / suggest /\nabstain, audited',ORG,lw=1.8)
-    box(ax,27,26,19,17,'7 Segment + embed','topic segments of\nsentences, pgvector',BLUE,fs=6.2)
-    box(ax,2,26,19,17,'8 Summary','LLM, every point\ncited',BLUE)
-    arrow(ax,(77,34.5),(71,34.5)); arrow(ax,(52,34.5),(46,34.5)); arrow(ax,(27,34.5),(21,34.5))
-    label(ax,73,47.2,'transcript + slide text meet',fs=5.4,it=True)
-    box(ax,77,5,19,11,'edits table','',GRN,fs=6.2); box(ax,52,5,19,11,'sentences:\nraw + corrected','',GRN,fs=5.9); box(ax,27,5,19,11,'chunks +\nembeddings','',GRN,fs=5.9)
-    for x in (86.5,61.5,36.5): arrow(ax,(x,26),(x,16),col='#2E9E5B')
-    label(ax,11.5,10.5,'(second row reads\nright to left)',fs=5.4,it=True)
-    fig.savefig('C:/GP-Lab/doc/fig3.png'); plt.close(fig)
+    DW,DH=150,118; f,ax=canvas(DW,DH)
+    def zone(x,y,w,h,title):
+        ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0,rounding_size=4',fc='#FAFAFA',ec='#C4C4C4',lw=0.9,zorder=0))
+        txt(ax,x+4,y+h-5,title,fs=6.6,ha='left',it=True,col='#555555')
+    zone(4,56,38,58,'Client'); zone(48,56,54,58,'Application'); zone(108,56,38,58,'Data'); zone(48,4,98,42,'GPU worker'); zone(4,4,38,42,'Model host')
+    box(ax,9,78,28,15,'Next.js\n(AR / EN, RTL)',BLUE,fs=7.0)
+    box(ax,9,60,28,12,'Voice\n(demo only)',WHT,fs=6.4,bold=False,ls=(0,(3,2)))
+    box(ax,53,92,44,13,'FastAPI',BLUE,fs=7.4)
+    for i,n in enumerate(['Planner','Lecture','Career','Tutor']):
+        box(ax,53+i*11.2,60,10,26,'',BLUE)
+        ax.text(53+i*11.2+5,73,n,rotation=90,ha='center',va='center',fontsize=6.6,fontweight='bold',color=INK,zorder=3)
+    box(ax,113,84,28,20,'PostgreSQL\n+ pgvector',GRN,fs=7.0)
+    box(ax,113,60,28,16,'Files\n(local)',GRN,fs=7.0)
+    box(ax,53,22,28,16,'Job poller',BLUE,fs=7.0); box(ax,88,22,26,16,'Pipeline',ORG,fs=7.0,lw=1.7); box(ax,119,22,22,16,'ASR · OCR',BLUE,fs=6.6)
+    box(ax,9,18,28,18,'Ollama\n(local LLM)',BLUE,fs=7.0)
+    arrow(ax,(37,85),(53,97)); arrow(ax,(97,98),(113,96)); arrow(ax,(97,70),(113,68))
+    arrow(ax,(37,66),(53,66),ls=(0,(3,2)),col='#8A8A8A')
+    elbow(ax,[(67,38),(67,50),(144,50),(144,94),(141,94)],ls=(0,(4,2)))
+    txt(ax,105,52.8,'polls jobs (outbound only)',fs=6.2,it=True)
+    arrow(ax,(81,30),(88,30)); arrow(ax,(114,30),(119,30),lw=0.9)
+    elbow(ax,[(101,22),(101,12),(23,12),(23,18)],lw=1.0)
+    f.savefig(OUT+'fig3.png'); plt.close(f)
 
-# ---------- Figure 4 ----------
 def fig4():
-    W,H=6.5,4.6; fig,ax=canvas(W,H); T=100
-    label(ax,50,96.5,'Evidence gate (step 6b): a change is applied only when independent evidence supports it',fs=7.0,bold=True)
-    box(ax,33,82,34,8,'Sentence + neighbours + slide text','',BLUE,fs=5.9)
-    diamond(ax,50,70,36,13,'Weak span?\n(low word probability, term written in\nArabic script, sampled decodes disagree)',fs=5.3)
-    box(ax,3,66,22,8,'Keep raw text','',GRY,fs=6.2)
-    arrow(ax,(50,82),(50,76.5)); arrow(ax,(32,70),(25,70)); label(ax,28.5,72,'no',fs=5.6)
-    box(ax,36,49,28,10,'Candidates','LLM + glossary within distance tau',ORG,fs=5.9); arrow(ax,(50,63.5),(50,59)); label(ax,52.5,61.3,'yes',fs=5.6)
-    diamond(ax,50,36,40,14,'T1 evidence? (term in slide window or\nadjacent slide, or repeated confidently\nin the lecture) and distance <= tau',fs=5.1)
-    arrow(ax,(50,49),(50,43)); box(ax,77,32,20,8,'APPLY','',GRN,fs=6.6); arrow(ax,(70,36),(77,36)); label(ax,73.5,38,'yes',fs=5.6)
-    diamond(ax,50,17,30,11,'Only in the global\nglossary? (T2)',fs=5.5); arrow(ax,(50,29),(50,22.5)); label(ax,52.8,25.8,'no',fs=5.6)
-    box(ax,77,12,20,10,'SUGGEST only','shown as a hint',BLUE,fs=6.0); arrow(ax,(65,17),(77,17)); label(ax,71,19,'yes',fs=5.6)
-    box(ax,3,12,22,10,'ABSTAIN','keep raw text',GRY,fs=6.0); arrow(ax,(35,17),(25,17)); label(ax,30,19,'no',fs=5.6)
-    box(ax,22,2,56,6.5,'Every decision is written to the edits table (audit)','',GRN,fs=6.0)
-    fig.savefig('C:/GP-Lab/doc/fig4.png'); plt.close(fig)
+    DW,DH=135,112; f,ax=canvas(DW,DH)
+    bw,bh=21,18
+    box(ax,6,86,bw,bh,'1  Audio\nextract',BLUE,fs=7.0); box(ax,36,86,bw,bh,'2  Speech\nrecognition',BLUE,fs=7.0)
+    box(ax,6,56,bw,bh,'3  Slide text',BLUE,fs=7.0); box(ax,36,56,bw,bh,'4  Frame–slide\nalignment',BLUE,fs=7.0)
+    arrow(ax,(27,95),(36,95)); arrow(ax,(27,65),(36,65))
+    txt(ax,6,108,'speech lane',fs=6.4,ha='left',it=True); txt(ax,6,78,'slide lane',fs=6.4,ha='left',it=True)
+    box(ax,68,70,bw,bh,'5  Candidate\ngeneration',ORG,fs=7.0,lw=1.8); box(ax,98,70,bw,bh,'6  Evidence\ngate',ORG,fs=7.0,lw=1.8)
+    line(ax,[(57,95),(63,95),(63,79)]); line(ax,[(57,65),(63,65),(63,79)]); arrow(ax,(63,79),(68,79)); arrow(ax,(89,79),(98,79))
+    box(ax,98,38,bw,bh,'7  Topic\nsegments',BLUE,fs=7.0); box(ax,68,38,bw,bh,'8  Summary\n& Q&A',BLUE,fs=7.0)
+    arrow(ax,(108.5,70),(108.5,56)); arrow(ax,(98,47),(89,47))
+    box(ax,86,6,33,12,'edits · sentences',GRN,fs=6.8,bold=False,r=2); box(ax,36,6,27,12,'chunks',GRN,fs=6.8,bold=False,r=2)
+    elbow(ax,[(119,79),(127,79),(127,12),(119,12)],col=GRN[1])
+    elbow(ax,[(108.5,38),(108.5,28),(49.5,28),(49.5,18)],col=GRN[1])
+    f.savefig(OUT+'fig4.png'); plt.close(f)
 
-# ---------- Figure 5 ----------
 def fig5():
-    W,H=6.5,2.7; fig,ax=canvas(W,H); T=100
-    label(ax,50,94,'Planned validation split (Project 2): by lecture and lecturer, never by sentence',fs=7.0,bold=True)
-    lect=[('L1','dev'),('L2','dev'),('L3','dev'),('L4','test'),('L5','test'),('L6','test'),('L7','test'),('L8','test')]
-    w=10.4; gap=1.6; x0=5.5; y=50
-    for i,(n,sp) in enumerate(lect):
-        box(ax,x0+i*(w+gap),y,w,14,n,'',BLUE if sp=='dev' else ORG,fs=7.0)
-        label(ax,x0+i*(w+gap)+w/2,y-6,sp,fs=5.8,it=True)
-    for g,(a,b) in {'A':(0,1),'B':(2,3),'C':(4,5),'D':(6,7)}.items():
-        xa=x0+a*(w+gap); xb=x0+b*(w+gap)+w
-        ax.plot([xa,xb],[y+19,y+19],color='#555555',lw=0.9); label(ax,(xa+xb)/2,y+24,f'lecturer {g}',fs=5.8)
-    label(ax,50,y-17,'Lecturer D appears only in test (an unseen lecturer). Thresholds and prompts are tuned on dev lectures, then frozen.',fs=5.5,it=True)
-    box(ax,5.5,3,52,13,"Glossary of lecture i: built from lecture i's own slides and course material",'',GRN,fs=5.5)
-    box(ax,70,3,25,13,'Gold transcript of lecture i','',GRY,fs=5.6)
-    ax.add_patch(FancyArrowPatch((70,9.5),(58.5,9.5),arrowstyle='-|>',mutation_scale=7,lw=1.2,color='#C0392B',zorder=1))
-    ax.plot([62.5,66],[6.8,12.2],color='#C0392B',lw=1.6,zorder=5); ax.plot([62.5,66],[12.2,6.8],color='#C0392B',lw=1.6,zorder=5)
-    label(ax,64,19,'never',fs=5.6,col='#C0392B',bold=True)
-    fig.savefig('C:/GP-Lab/doc/fig5.png'); plt.close(fig)
+    DW,DH=152,130; f,ax=canvas(DW,DH); cx=76
+    box(ax,cx-28,114,56,12,'Sentence + slide + neighbors',BLUE,fs=7.0)
+    diamond(ax,cx,98,48,22,'Weak span?')
+    box(ax,cx-28,66,56,12,'Candidates (LLM, glossary)',ORG,fs=7.0)
+    diamond(ax,cx,50,58,26,'Slide evidence\nand d ≤ τ ?')
+    diamond(ax,cx,22,56,22,'Repetition or\nglossary only?',fs=6.8)
+    arrow(ax,(cx,114),(cx,109)); arrow(ax,(cx,87),(cx,78)); txt(ax,cx+3,82.5,'yes',fs=6.4,ha='left')
+    arrow(ax,(cx,66),(cx,63)); arrow(ax,(cx,37),(cx,33)); txt(ax,cx+3,35,'no',fs=6.4,ha='left')
+    box(ax,114,42,34,16,'APPLY',GRN,fs=7.4); arrow(ax,(cx+29,50),(114,50)); txt(ax,(cx+29+114)/2,54,'yes',fs=6.4)
+    box(ax,114,14,34,16,'SUGGEST',BLUE,fs=7.4); arrow(ax,(cx+28,22),(114,22)); txt(ax,(cx+28+114)/2,26,'yes',fs=6.4)
+    box(ax,6,90,34,16,'KEEP RAW',GRY,fs=7.4); arrow(ax,(cx-24,98),(40,98)); txt(ax,(cx-24+40)/2,102,'no',fs=6.4)
+    box(ax,6,14,34,16,'ABSTAIN',GRY,fs=7.4); arrow(ax,(cx-28,22),(40,22)); txt(ax,(cx-28+40)/2,26,'no',fs=6.4)
+    box(ax,cx-34,2,68,8,'Every decision is logged in the edits table',GRN,fs=6.6,bold=False,r=2)
+    f.savefig(OUT+'fig5.png'); plt.close(f)
 
-fig1(); fig3(); fig4(); fig5(); print('ok')
+fig1(); fig2(); fig3(); fig4(); fig5(); print('ok')
