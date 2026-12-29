@@ -4,7 +4,7 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn, nsdecls
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
-SRC = 'C:/GP-Lab/intro/draft_v2.docx'
+SRC = 'C:/GP-Lab/intro/draft_v3.docx'
 OUT = sys.argv[1]
 D = docx.Document(SRC)
 P = list(D.paragraphs)
@@ -23,20 +23,24 @@ REFS = {
  'hypo':   'C. Chen, Y. Hu, C.-H. H. Yang, S. M. Siniscalchi, P.-Y. Chen, and E. S. Chng, “HyPoradise: An open baseline for generative speech recognition with large language models,” in Proc. NeurIPS (Datasets and Benchmarks Track), 2023, arXiv:2309.15701.',
  'csgec':  'C. Chen, Y. Hu, C.-H. H. Yang, H. Liu, S. M. Siniscalchi, and E. S. Chng, “Generative error correction for code-switching speech recognition using large language models,” arXiv:2310.13013, 2023.',
  'sspeech':'H. Wang, F. Yu, X. Shi, Y. Wang, S. Zhang, and M. Li, “SlideSpeech: A large-scale slide-enriched audio-visual corpus,” in Proc. IEEE ICASSP, 2024, arXiv:2309.05396.',
- 'mala':   'G. Yang, Z. Ma, F. Yu, Z. Gao, S. Zhang, and X. Chen, “MaLa-ASR: Multimedia-assisted LLM-based ASR,” arXiv:2406.05839, 2024.',
- 'slides': 'S. Sinhamahapatra and J. Niehues, “Do slides help? Multi-modal context for automatic transcription of conference talks,” arXiv:2510.13979, 2025.',
+ 'mala': 'G. Yang, Z. Ma, F. Yu, Z. Gao, S. Zhang, and X. Chen, “MaLa-ASR: Multimedia-assisted LLM-based ASR,” in Proc. Interspeech, 2024, arXiv:2406.05839.',
+ 'slides': 'S. Sinhamahapatra and J. Niehues, “Do slides help? Multi-modal context for automatic transcription of conference talks,” in Proc. Conf. Empir. Methods Nat. Lang. Process. (EMNLP), 2025, pp. 16100–16110.',
  'solb':   'A. Solbiati, K. Heffernan, G. Damaskinos, S. Poddar, S. Modi, and J. Calì, “Unsupervised topic segmentation of meetings with BERT embeddings,” arXiv:2106.12978, 2021.',
  'tt':     'M. A. Hearst, “TextTiling: Segmenting text into multi-paragraph subtopic passages,” Comput. Linguist., vol. 23, no. 1, pp. 33–64, 1997.',
  'c99':    'F. Y. Y. Choi, “Advances in domain independent linear text segmentation,” in Proc. 1st Meeting North Amer. Chapter Assoc. Comput. Linguist. (NAACL), 2000.',
- 'bge':    'J. Chen, S. Xiao, P. Zhang, K. Luo, D. Lian, and Z. Liu, “M3-Embedding: Multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation,” arXiv:2402.03216, 2024.',
+ 'bge': 'J. Chen, S. Xiao, P. Zhang, K. Luo, D. Lian, and Z. Liu, “M3-Embedding: Multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation,” in Findings Assoc. Comput. Linguist.: ACL 2024, pp. 2318–2335.',
  'me5':    'L. Wang, N. Yang, X. Huang, L. Yang, R. Majumder, and F. Wei, “Multilingual E5 text embeddings: A technical report,” arXiv:2402.05672, 2024.',
  'labse':  'F. Feng, Y. Yang, D. Cer, N. Arivazhagan, and W. Wang, “Language-agnostic BERT sentence embedding,” in Proc. 60th Annu. Meeting Assoc. Comput. Linguist. (ACL), 2022, pp. 878–891.',
- 'etx':    'J. Etxaniz, G. Azkune, A. Soroa, O. Lopez de Lacalle, and M. Artetxe, “Do multilingual language models think better in English?,” arXiv:2308.01223, 2023.',
+ 'etx': 'J. Etxaniz, G. Azkune, A. Soroa, O. Lopez de Lacalle, and M. Artetxe, “Do multilingual language models think better in English?,” in Proc. Conf. North Amer. Chapter Assoc. Comput. Linguist. (NAACL), Short Papers, 2024, pp. 550–564.',
  'rag':    'P. Lewis et al., “Retrieval-augmented generation for knowledge-intensive NLP tasks,” in Proc. Adv. Neural Inf. Process. Syst. (NeurIPS), vol. 33, 2020, pp. 9459–9474.',
  'bm25':   'S. Robertson and H. Zaragoza, “The probabilistic relevance framework: BM25 and beyond,” Found. Trends Inf. Retr., vol. 3, no. 4, pp. 333–389, 2009.',
- 'kappa':  'J. Cohen, “A coefficient of agreement for nominal scales,” Educ. Psychol. Meas., vol. 20, no. 1, pp. 37–46, 1960.',
+ 'kappaw': 'J. Cohen, “Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit,” Psychol. Bull., vol. 70, no. 4, pp. 213–220, 1968.',
+ 'kripp': 'K. Krippendorff, Content Analysis: An Introduction to Its Methodology, 4th ed. Thousand Oaks, CA, USA: SAGE, 2018.',
+ 'holm': 'S. Holm, “A simple sequentially rejective multiple test procedure,” Scand. J. Stat., vol. 6, no. 2, pp. 65–70, 1979.',
+ 'mcnemar': 'Q. McNemar, “Note on the sampling error of the difference between correlated proportions or percentages,” Psychometrika, vol. 12, no. 2, pp. 153–157, 1947.',
+ 'nllb': 'NLLB Team, “Scaling neural machine translation to 200 languages,” Nature, vol. 630, pp. 841–846, 2024.',
  'cp':     'C. J. Clopper and E. S. Pearson, “The use of confidence or fiducial limits illustrated in the case of the binomial,” Biometrika, vol. 26, no. 4, pp. 404–413, 1934.',
- 'wcag':   'World Wide Web Consortium (W3C), “Web Content Accessibility Guidelines (WCAG) 2.2,” W3C Recommendation, Oct. 2023. [Online]. Available: https://www.w3.org/TR/WCAG22/ (accessed Nov. 4, 2026).',
+ 'wcag':   'World Wide Web Consortium (W3C), “Web Content Accessibility Guidelines (WCAG) 2.2,” W3C Recommendation, Oct. 5, 2023. [Online]. Available: https://www.w3.org/TR/WCAG22/ (accessed Nov. 4, 2026).',
  'esco':   'European Commission, “ESCO: European skills, competences, qualifications and occupations,” dataset, CC BY 4.0. [Online]. Available: https://esco.ec.europa.eu',
  'onet':   'National Center for O*NET Development, “O*NET database,” dataset, CC BY 4.0. [Online]. Available: https://www.onetcenter.org',
 }
@@ -203,7 +207,7 @@ c.para('The remaining components, namely the rule-based planner and the skill-ga
 
 # ===== 3.2 Data Availability =====
 start('Data Availability', 2)
-c.para('Feasibility was assessed on five dimensions before the design was fixed ({T:feas}). Permission to use lecture recordings and the 6 GB memory of the development GPU are the binding constraints, and the design addresses both: recordings are used only under written consent, and every GPU stage runs sequentially within a measured memory budget ({S:plan}). {T:src} lists the data sources.')
+c.para('Feasibility was assessed on five dimensions before the design was fixed ({T:feas}). Permission to use lecture recordings and the 6 GB memory of the development GPU are the binding constraints, and the design addresses both: recordings are used only under written consent, and every GPU stage runs sequentially within a measured memory budget ({S:pipe}). {T:src} lists the data sources.')
 c.table('feas', 'Feasibility assessment', [
  ['Dimension','Rating','Evidence and design response'],
  ['Data and permissions','Amber','Lecture rights belong to the lecturers and the university; a student account provides access only. Written consent from each lecturer is required before a university recording is used. Study plans are official AAU documents. ESCO and O*NET are released under CC BY 4.0; the version and download date are recorded.'],
@@ -215,12 +219,13 @@ c.table('feas', 'Feasibility assessment', [
 c.table('src', 'Data sources', [
  ['Source','Type','Volume','Access'],
  ['Recorded lectures and slides','Video or audio; PPTX or PDF','Tool check: first 10 minutes of three public videos. Study: 8 AAU lectures from 4 lecturers, including at least one in Jordanian dialect','Public videos for the tool check. AAU lectures through the portal under written lecturer consent'],
- ['AAU study plan and course descriptions','PDF or web','One programme, about 40–60 courses','Official documents, transcribed to tables'],
- ['ESCO and O*NET','CSV or database','Counts recorded at download','Open licences (CC BY 4.0)'],
+ ['AAU study plan and course descriptions','PDF or web','One program, about 40–60 courses','Official documents, transcribed to tables'],
+ ['ESCO and O*NET','CSV or database','Counts recorded at download','Open licenses (CC BY 4.0)'],
  ['Course slides and PDFs','PDF or PPTX','2–3 courses','University material; used only to build glossaries, never redistributed'],
 ], [2000, 1500, 3100, 2760])
 c.para('**Ethics and permissions.** Lecture recordings and slides are the intellectual property of the lecturers and Amman Arab University. A student account gives access, not rights. Data collection from a university lecture begins only after written consent from its lecturer is on file, and the study follows the college’s research-ethics procedure and the Jordanian Personal Data Protection Law (No. 24 of 2023). Recordings remain on the local machine. Published artifacts contain only coded lecturer identifiers (P1–P4), short transcript excerpts and metrics, and omit recording dates and course codes, because a lecturer in a small department could otherwise be re-identified. Retention and withdrawal follow {T:ret}.')
 c.para('**Student voices.** The pipeline does not run speaker diarization. Student speech is excluded by manual review: before any transcript excerpt is kept beyond the local working copy, sentences in which a student speaks are deleted, and the gold-transcript clips are reviewed in full.')
+c.para('**Legal basis and trials.** Processing follows Jordan’s Personal Data Protection Law No. 24 of 2023: data are collected for a stated research purpose, minimized, kept locally and deleted on the schedule in {T:ret}. The user trial in Graduation Project 2 enrolls adult student volunteers who give written informed consent, use synthetic accounts and may withdraw at any time; no audio or personal data are collected. The team-recorded lecture that serves as a fallback is a synthetic case with consenting speakers and is reported separately from real lectures.')
 c.para('**Privacy of the voice assistant.** The voice assistant uses the browser’s Web Speech API, which may send audio to the browser vendor’s servers. It is therefore a demo-only feature: it is disabled whenever university or student data are loaded, and no experiment in this study uses it. External language-model APIs are likewise excluded from all runs on university data.')
 c.table('ret', 'Retention and withdrawal rules', [
  ['Item','Rule'],
@@ -230,11 +235,11 @@ c.table('ret', 'Retention and withdrawal rules', [
  ['Consent withdrawal','Lecturer data deleted within 7 days and excluded from later runs'],
  ['Application user data','Synthetic accounts only during the study; real-user deployment requires opt-in consent'],
 ], [3400, 5960])
-c.para('**Tool-check material.** The toolchain was validated on the first ten minutes of three public Arabic lecture videos {v1,v2,v3}: two in Egyptian Arabic and one in Saudi Arabic, all with English technical terms and visible slides. They serve only to test tools and inspect the data; they are stored locally, are not redistributed and are deleted after the experiments. Their dialects differ from the Jordanian and Levantine speech of the target lectures, so they carry no accuracy claim. The study’s test set includes at least one Jordanian-dialect lecture for this reason.')
+c.para('**Tool-check material.** The toolchain was validated on the first ten minutes of three public Arabic lecture videos {v1,v2,v3}: two in Egyptian Arabic and one in Saudi Arabic, all with English technical terms and visible slides. They serve only to test tools and inspect the data; they are stored locally, are not redistributed and are deleted after the experiments. Downloading outside the platform’s own player is not covered by its terms of service, so no derived text is published and the clips are not used beyond the Graduation Project 1 tool check. Their dialects differ from the Jordanian and Levantine speech of the target lectures, so they carry no accuracy claim. The study’s test set includes at least one Jordanian-dialect lecture for this reason.')
 
 # ===== 3.3 Methodology Process =====
 start('Methodology Process (CRISP-DM Adapted)', 2)
-c.para('CRISP-DM is the primary workflow because its phases correspond to the objectives and evaluation of this project and its loop-backs match the expected iteration: when term-level error or harmful edits remain high, the correction stage is revised. It does not cover requirements, interface or deployment, so two-week sprints deliver the planner, the API, the GPU worker and the interface in parallel ({T:fw}).')
+c.para('CRISP-DM is the primary workflow because its phases correspond to the objectives and evaluation of this project and its loop-backs match the expected iteration: when term-level error or harmful edits remain high, the correction stage is revised. It does not cover requirements, interface or deployment, so two-week sprints deliver the planner, the API, the GPU worker and the interface in parallel ({T:sprint}).')
 c.table('fw', 'Candidate frameworks and the reason each is not primary', [
  ['Alternative','Reason'],
  ['CRISP-DM alone','Does not cover requirements, interface or deployment'],
@@ -249,20 +254,22 @@ c.table('phase', 'Phase content in Graduation Projects 1 and 2', [
  ['Business understanding','Objectives, research questions RQ1–RQ3, success criteria','Revisit with results'],
  ['Data understanding','Tool check on public clips, EDA design, study-plan and ESCO profiling','Profiling of the full lecture set'],
  ['Data preparation','Normalization, glossary builder, segmentation prototype','Final data set and full annotation'],
- ['Modeling','Systems A and A+ on a gold sample; the translation arm on 10 sentences as a protocol check','Systems B, C, D, E, the gate and the translation experiment'],
+ ['Modeling','Systems A and A+ on a gold sample; the translation arm on 10 sentences as a protocol check','Systems A-turbo, G, B, C, E, D, the gate and the translation experiment'],
  ['Evaluation','Evaluation protocol fixed','Development and test evaluation, error analysis'],
  ['Deployment','docker-compose skeleton','Demo mode and a small user trial'],
 ], [2100, 4300, 2960])
-c.para('The two-week sprints are planned in {T:sprint}. Requirements are functional (lecture upload, cited summary, question answering, what-if plan, skill-gap view) and non-functional (correct right-to-left layout, a citation on every generated claim, offline operation on the laptop, and an answer latency of at most 20 seconds per question [TBM]).')
+c.para('The two-week sprints and the closing phases are planned in {T:sprint}. Requirements are functional (lecture upload, cited summary, question answering, what-if plan, skill-gap view) and non-functional (correct right-to-left layout, a citation on every generated claim, offline operation on the laptop, and an answer latency of at most 20 seconds per question [TBM]).')
 c.table('sprint', 'Sprint plan for Graduation Project 2', [
- ['Sprint','Deliverable'],
- ['1','Planner rules, study-plan tables, planner test suite'],
- ['2','Ingestion: audio extraction, recognition, slide text, frame–slide alignment; peak-memory measurement'],
- ['3','Correction systems A–E and the evidence gate; edits table'],
- ['4','Segmentation, retrieval, tutor with citations, summary'],
- ['5','Career module and skill-gap evaluation; full evaluation runs'],
- ['6','Integration, demo mode, user trial, error analysis'],
-], [1200, 8160])
+ ['Sprint','Dates (2027)','Deliverable'],
+ ['1','1–14 Feb','Planner rules, study-plan tables, planner test suite; consent requests sent and corpus collection (1–26 Feb)'],
+ ['2','15–28 Feb','Ingestion: audio extraction, recognition, slide text, frame–slide alignment; peak-memory measurement'],
+ ['3','1–14 Mar','Correction systems A, A+, A-turbo, G, B, C, E, D and the evidence gate; edits table'],
+ ['4','15–28 Mar','Segmentation, retrieval, tutor with citations, summary; gold transcripts and 100–130 questions complete by 26 Mar'],
+ ['5','29 Mar–11 Apr','Career module and skill-gap evaluation; development tuning frozen with a commit hash'],
+ ['6','12–25 Apr','Integration and demo mode; test-lecture runs on the frozen configuration'],
+ ['Evaluation','26 Apr–16 May','B* arm, user trial, error analysis; the optional voice assistant (O5) runs in parallel only if Sprint 6 closed on time'],
+ ['Report','17 May–15 Jun','Final report and demo rehearsal; final defense on 15 June'],
+], [1300, 1700, 6360])
 
 c.h3('Data Collection and Dataset Description')
 c.para('The study has three targets: a gold transcript for recognition, gold answers with their supporting sentences for question answering, and rule outcomes for the planner. {T:dict} gives the data dictionary, which covers every entity of the architecture in {F:arch}. Prerequisites are stored as an expression tree so that AND and OR conditions are represented exactly. Data quality is checked for silence, music, signal-to-noise ratio, missing slides and OCR failure rate; every lecture receives a quality record before it enters the study.')
@@ -270,16 +277,18 @@ c.table('dict', 'Data dictionary', [
  ['Entity','Fields'],
  ['Lecture','lecture_id, course_code, lecturer_code, language_mix, duration_s, has_slides, recording_date, consent_ref, split'],
  ['Slide','slide_id, lecture_id, index, text, image_hash, n_chars'],
+ ['Glossary','glossary_id, lecture_id, term, script, source (slide or course material), slide_id, frequency'],
  ['Sentence','sentence_id, lecture_id, t_start, t_end, raw_text, corrected_text, word_probs, sampled_decodes, lang_spans, slide_id, segment_id'],
  ['Segment','segment_id, lecture_id, t_start, t_end, sentence_ids, embedding vector(d)'],
- ['Edit','edit_id, sentence_id, span, candidate, tier, applied, evidence_ref, judged_by, judged_label'],
+ ['Edit','edit_id, run_id, sentence_id, span, candidate, tier, applied, evidence_ref, judged_by, judged_label'],
  ['Gold term','term_id, lecture_id, sentence_id, surface_raw, surface_gold, is_technical, lang, annotator'],
  ['Question','q_id, lecture_id, text, language, type, gold_sentence_ids, gold_answer'],
  ['Summary and citation','claim_id, lecture_id, claim_text, cited_sentence_id'],
+ ['Quality record','lecture_id, snr_db, silence_ratio, slide_count, ocr_failure_rate'],
  ['Job','job_id, lecture_id, status, lease_until, attempts'],
  ['Experiment run','run_id, system, git_hash, model_revision, seed, prompt_hash, manifest_sha256, split'],
- ['Course and plan','course_code, credits, prereq_expr, offered_term'],
- ['Skill, Course_Skill, Career_Path_Skill','skill_id, label_en, label_ar, source, version; course_code, skill_id, match_type; career_id, skill_id, importance'],
+ ['Course and plan','course_code, credits, prereq_expr, coreq_expr, offered_term'],
+ ['Skill, Course_Skill, Career_Path_Skill','skill_id, label_en, label_ar, source, version; course_code, skill_id, match_type, annotator_1_choice, annotator_2_choice, adjudicated; career_id, skill_id, importance'],
  ['User and Quiz_Result','user_id, role; user_id, q_id, score, timestamp (synthetic accounts during the study)'],
 ], [2200, 7160], fs=9.5, mono=(1,))
 c.para('Question types are definition, procedure, comparison, numeric and term lookup. The gold sample of each lecture is one five-minute window drawn at random with a fixed seed from the windows that contain a slide and speech in at least 80% of their duration. The window is drawn before any system is run, so its selection cannot depend on system output.')
@@ -308,12 +317,13 @@ c.table('split', 'Annotation scale', [
  ['Item','Graduation Project 1','Graduation Project 2'],
  ['Lectures','Three public clips of about 10 minutes (tool check)','8 lectures: L1–L3 development, L4–L8 test'],
  ['Gold transcript','About 8 minutes in total','40 minutes (8 windows of 5 minutes)'],
- ['Questions','20–30 for protocol debugging','20–30 on development lectures; 80–100 on test lectures (16–20 per lecture)'],
+ ['Questions','20–30 for protocol debugging','20–30 on development lectures; 80–100 on test lectures (16–20 per lecture), written from the whole lecture with audio-verified support sentences'],
  ['Harmful-edit audit','Protocol only','Every applied edit in the five test lectures'],
- ['Agreement','—','Overlap of 40% of items, doubly annotated'],
+ ['Double annotation','—','All question-answer judgments and audited edits by two annotators; 40% overlap for term, segment and claim labels'],
 ], [1800, 3300, 4260])
-c.para('**Annotation protocol.** Two annotators judge every item blind to the system that produced it (outputs are shuffled), using a written rubric with worked examples. Disagreements are resolved by a third annotator. Agreement is reported as quadratically weighted Cohen’s κ {kappa} for ordinal scales and Krippendorff’s α for categorical labels (technical-term status, edit judgment, segment boundaries), each with a bootstrap confidence interval. The 40% overlap and the weighted statistic are chosen because three-point scales and small overlaps give very wide intervals for unweighted κ.')
-c.para('**Statistical design.** The unit of analysis is the lecture within the lecturer, because questions from one lecture are correlated. Confidence intervals come from a two-level cluster bootstrap that resamples lecturers and then lectures; paired comparisons on identical questions use McNemar’s test or the paired cluster bootstrap. The confirmatory contrasts (C vs B, E vs C, D vs E, and D or E vs A and A+) are corrected with the Holm–Bonferroni procedure. Clustering reduces the effective sample size: with 80 test questions in five lectures (16 per lecture) and an intraclass correlation of 0.05–0.20, the design effect is 1.75–4.0 and the effective sample falls to about 20–46 questions. Only large differences are therefore claimable, and the minimum detectable effect is computed by cluster-bootstrap simulation on development data and reported with every result [TBM]. A difference that is not significant is reported as inconclusive, never as no effect.')
+c.para('**Annotation protocol.** Two annotators judge every question-answer pair and every audited edit, blind to the system that produced it (outputs are shuffled), using a written rubric with worked examples. These judgments carry the confirmatory claims, so none of them is single-annotated. For the remaining labels (technical-term status, segment boundaries, atomic-claim support and skill matches), two annotators label a random 40% subset and one annotator labels the rest. Disagreements are resolved by a third annotator. Agreement is reported as quadratically weighted Cohen’s κ {kappaw} for ordinal scales and Krippendorff’s α {kripp} for categorical labels, each with a bootstrap confidence interval. Weighted statistics are used because three-point scales give very wide intervals for unweighted κ.')
+c.para('**Question source.** Questions are written from the whole lecture, not only from the five-minute gold window, by a team member who did not annotate that lecture. Each question has an Arabic and an English phrasing and a list of gold support sentences. The annotators listen to the audio around each support sentence and its two neighbors (about 30 seconds) and correct the reference there, so an answer key never depends on a recognition error; questions outside a gold window are therefore scored against this audio check and not against the word-error gold.')
+c.para('**Statistical design.** The unit of analysis is the lecture within the lecturer, because questions from one lecture are correlated. With three test lecturers (G = 3; P2 has one test lecture and P3 and P4 have two each), a bootstrap that resamples lecturers has only 10 distinct resamples and omits the only P2 lecture in 29.6% of draws, so it cannot give valid intervals and is not used. Inference is conditional on the observed lectures and lecturers instead. Every metric is reported for each lecture and each lecturer. Paired comparisons on identical questions use a sign-flip permutation test on per-question differences, stratified by lecture, or McNemar’s test {mcnemar} for binary outcomes; intervals come from a bootstrap that resamples questions within each lecture; and the number of lectures in which a difference has the same sign (k of 5) is reported as a consistency check. Claims therefore concern these lectures and lecturers, and generalization to other lecturers is argued only from the consistency between P3 and P4 and is stated as a limitation. The confirmatory contrasts (C vs B, E vs C, D vs E, and D or E vs A, A+, A-turbo and G) are corrected with the Holm–Bonferroni procedure {holm}. Clustering reduces the effective sample size: with 80 test questions in five lectures (16 per lecture) and an intraclass correlation of 0.05–0.20, the design effect is 1.75–4.0 and the effective sample falls to about 20–46 questions. Only large differences are therefore claimable, and the minimum detectable effect is computed by simulation on development data and reported with every result [TBM]. A difference that is not significant is reported as inconclusive, never as no effect.')
 c.para('**Safety audit.** All Tier 1 edits applied in the five test lectures are judged by listening to the surrounding audio, so the audit is not limited to the gold windows. The exact one-sided 95% Clopper–Pearson upper bound {cp} on the harmful share is 4.87% for 0 harmful edits in 60, 7.66% for 1 in 60, and stays at or below 5% for one harmful edit only when at least 93 edits are audited. With fewer than 59 edits no threshold claim is made and counts are reported.')
 c.table('metrics', 'Evaluation metrics and their definitions', [
  ['Task','Metric and definition'],
@@ -327,20 +337,20 @@ c.table('metrics', 'Evaluation metrics and their definitions', [
  ['Planner','Pass rate on the test cases for prerequisites, credit limits, offering terms and co-requisites'],
  ['Skill gap','Precision and recall of the computed gap set against two annotators’ reference sets for the target career paths'],
 ], [1800, 7560], fs=9.5)
-c.para('A language model used as a judge is never the model that produced the correction. A separate local model from a different family serves as judge, and its agreement with human judgments is reported. Generation runs use temperature 0 and a fixed seed, repeated three times to estimate run-to-run variance.')
+c.para('A language model used as a judge is never the model that produced the correction. A separate local model from a different family serves as judge, and its agreement with human judgments is reported. Generation runs use temperature 0 and a fixed seed. Decoding at temperature 0 is nearly deterministic, so the three repeats vary the seed of the sampled decodes and the order of the questions, and their spread is reported as run-to-run variance.')
 
 # ===== 3.3.6 Modeling =====
 start('Modeling or Analytical Approach', 3)
 c.para('The modeling approach has four parts: the architecture and the pipeline that process a lecture ({S:arch}, {S:pipe}); the evidence-gated correction that forms the research contribution ({S:gate}); the experimental design that tests it ({S:systems}, {S:seg}, {S:bstar}); and the planner and skill-gap components ({S:plan}). Engineering components are fixed by requirements; only the correction, the segmentation and the translation arm are treated as experiments.')
 c.h3('Proposed System Architecture')
 c.para('{F:arch} shows the architecture. One FastAPI service hosts the planner, lecture, career and tutor modules. One PostgreSQL database with the pgvector extension stores relational data, embeddings and the job queue, which removes the need for a separate message broker on a single laptop. The Next.js client supports Arabic and English with right-to-left layout. A GPU worker polls the job table and opens only outbound connections, so a lecture can be processed on a machine behind a firewall. The language model runs locally under Ollama. The queue uses row locks with leases (FOR UPDATE SKIP LOCKED), a 60-second heartbeat and at most three retries per job.')
-c.figure('C:/GP-Lab/doc/fig3.png', 'arch', 'System architecture of Murshidi AI', width=5.6)
+c.figure('C:/GP-Lab/doc/fig3.png', 'arch', 'System architecture of Murshidi AI (RTL: right-to-left layout)', width=5.6)
 c.para('Five design decisions make the research component separable and auditable: (1) correction is split into candidate generation and an evidence gate with an edits table; (2) each sentence stores its raw text, corrected text and evidence, so citations can fall back to the raw text; (3) the stored unit is the sentence, and a retrieval chunk is a topic segment over sentences; (4) one multilingual embedding model is the default, with translation as an experiment arm; and (5) tokens carry language-span tags.')
 c.h3('Lecture Pipeline')
-c.para('A lecture is processed in eight steps ({F:pipe}). The worker extracts 16 kHz audio and frames (1); faster-whisper transcribes with word probabilities, and for weak spans only it produces three sampled alternative decodes (2); in parallel on the CPU, slide text is read from the PPTX or PDF text layer or by OCR (3), and scene detection finds slide changes (4); candidate corrections are generated (5) and passed through the evidence gate (6); sentences are grouped into topic segments and embedded (7); and a cited summary and question answering are produced (8).')
+c.para('A lecture is processed in eight steps ({F:pipe}). The worker extracts 16 kHz audio and frames (1); faster-whisper transcribes with word probabilities, weak spans are flagged from that decode alone, and three sampled alternative decodes are produced only for the flagged windows (2); in parallel on the CPU, slide text is read from the PPTX or PDF text layer or by OCR (3), and scene detection finds slide changes (4); candidate corrections are generated (5) and passed through the evidence gate (6); sentences are grouped into topic segments and embedded (7); and a cited summary and question answering are produced (8).')
 c.figure('C:/GP-Lab/doc/fig4.png', 'pipe', 'Lecture-processing pipeline; the research module is outlined in orange', width=5.4)
-c.para('**Frame–slide alignment.** Step 4 assigns each scene-change keyframe to a slide by global matching rather than by position, so jumps forward or backward and non-linear PDF scrolling do not break it. For keyframe k and slide j the score is s(k, j) = 0.5·(1 − h(k, j)/64) + 0.5·J(k, j), where h is the Hamming distance between 64-bit perceptual hashes and J is the Jaccard overlap between the normalized OCR tokens of the keyframe and the slide text. The keyframe is assigned to the slide with the highest score if the score is at least γ (tuned on development lectures); otherwise it is marked unaligned, slide evidence is withheld for that interval, and only the OCR text of the frame is used. When no slide file exists, OCR text of the frames is the only slide evidence.')
-c.para('**Resource plan.** The GPU stages run strictly in sequence: recognition first, then the model is unloaded, then the language model runs with keep-alive disabled; OCR runs on the CPU. The default correcting model is a 4-bit quantized 3–4B instruction-tuned model. A 7–8B model is adopted only if the measured peak of the complete stack (Docker, PostgreSQL, Next.js, FastAPI, worker and model) stays within 5.5 GB of VRAM and 14 GB of RAM [TBM]. The recognition language is detected on the first 30-second window and re-detected per 30-second chunk when the detected language changes, and is never forced to a single language for a whole lecture. {T:fail} lists the failure modes and how each is handled.')
+c.para('**Frame–slide alignment.** Step 4 assigns each scene-change keyframe to a slide by global matching rather than by position, so jumps forward or backward and non-linear PDF scrolling do not break it. For keyframe k and slide j the score is s(k, j) = 0.5·(1 − h(k, j)/64) + 0.5·J(k, j), where h is the Hamming distance between 64-bit perceptual hashes and J is the Jaccard overlap between the normalized OCR tokens of the keyframe and the slide text. The keyframe is assigned to the slide with the highest score if the score is at least γ (tuned on development lectures); otherwise it is marked unaligned, slide evidence is withheld for that interval, and only the OCR text of the frame is used. When no slide file exists, OCR text of the frames is the only slide evidence and follows the two-keyframe rule of {S:gate}.')
+c.para('**Resource plan.** The GPU stages run strictly in sequence: recognition first, then the model is unloaded, then the language model runs, unloaded after batch jobs and kept loaded during interactive answering so that the 20-second limit is met; OCR runs on the CPU. The default correcting model is a 4-bit quantized 3–4B instruction-tuned model. A 7–8B model is adopted only if the measured peak of the complete stack (Docker, PostgreSQL, Next.js, FastAPI, worker and model) stays within 5.5 GB of VRAM and 14 GB of RAM [TBM]. The recognition language is detected on the first 30-second window and re-detected per 30-second chunk when the detected language changes, and is never forced to a single language for a whole lecture. {T:fail} lists the failure modes and how each is handled.')
 c.table('fail', 'Pipeline failure modes and handling', [
  ['Failure mode','Handling'],
  ['Scene detection fails (lecturer camera, fades, scrolling slides)','Alignment by global matching; unaligned intervals have no slide evidence'],
@@ -353,16 +363,16 @@ c.table('fail', 'Pipeline failure modes and handling', [
 c.h3('Evidence-Gated Correction (Research Component)')
 c.para('The language model reads a sentence, its neighbors and the slide text, and proposes repairs; the gate only vetoes ({F:gate}). The gate has four rules.')
 c.bullets([
- '**Weak span.** A span is examined when its word probability is below a threshold, when it is an Arabic-script token that is out of vocabulary for an Arabic word list and whose consonant skeleton lies within distance τ of a glossary entry, or when the three sampled decodes disagree. The out-of-vocabulary test uses the Arabic word list, not the glossary, so detection does not depend on the match it is meant to find.',
- '**Distance.** d is the Levenshtein distance divided by the longer length, computed on consonant skeletons for Arabic-script strings and on lowercase letters for Latin strings. Acronyms of four letters or fewer require an exact skeleton match and slide co-occurrence. Multiword terms are matched token by token, with the distance limit applied to each token. Ties are broken by lowest d, then by presence on the current slide over an adjacent slide, then by the language model’s rank. τ is chosen on development lectures from {0.2, 0.3, 0.4}.',
- '**Tier 1 (apply).** The candidate appears in the slide text of the aligned slide or an adjacent slide and its distance is at most τ. Repetition elsewhere in the lecture is never sufficient alone, because the recognizer can repeat the same confident error.',
+ '**Weak span (Stage 1, greedy decode only).** A span is flagged when its word probability is below a threshold, when its window has a compression ratio above 2.4 (a sign of repetition loops), or when it is a token that is out of vocabulary for a general word list (Arabic) or for the glossary and a general English list (Latin). These word lists are independent of the match the gate is meant to find, so detection does not depend on the correction. **Stage 2** then draws three sampled decodes for flagged windows only; their disagreement ranks candidates and never flags a span.',
+ '**Distance.** d is the Levenshtein distance divided by the longer length, computed on consonant skeletons for Arabic-script strings and on lowercase letters for Latin strings. Arabic clitics (ال, و, ب, ف, ل, ك) are separated before matching and restored afterward, so a prefix is neither counted as distance nor mistaken for a root letter. Acronyms of four letters or fewer (AI, UI, IO) have an empty or near-empty consonant skeleton, so they are matched through a table of Arabic letter-name spellings and require an exact match and slide co-occurrence. The out-of-vocabulary test for Arabic uses a general word list extended with Levantine forms, so that dialect words are not mistaken for recognition errors. Multiword terms are matched token by token, with the distance limit applied to each token. Ties are broken by lowest d, then by presence on the current slide over an adjacent slide, then by the language model’s rank. τ is chosen on development lectures from {0.2, 0.3, 0.4}.',
+ '**Tier 1 (apply).** The candidate appears in the slide text of the aligned slide or an adjacent slide and its distance is at most τ. Repetition elsewhere in the lecture is never sufficient alone, because the recognizer can repeat the same confident error. When no slide file exists, evidence from the OCR text of keyframes counts as Tier 1 only if the term appears in at least two consecutive keyframes of the interval; otherwise it is Tier 2.',
  '**Tier 2 (suggest) and abstain.** A candidate supported only by repetition or only by the global glossary is logged and shown as a hint; it is never applied and never used for citations. If no evidence exists, the raw text is kept. All decisions are written to the edits table.',
 ])
 c.figure('C:/GP-Lab/doc/fig5.png', 'gate', 'Decision flow of the evidence gate', width=4.9)
-c.para('The gate bounds fluent but unsaid output; it cannot stop a substitution that a nearby slide term supports but that the lecturer did not say. That residual risk is the reason the raw text is kept beside every correction and why such edits are counted separately as mis-supported. Terms that a lecturer says but never shows cannot be repaired by design, and the gate ceiling (EDA analysis 6) is reported as the upper limit of the method. An ablation compares slide-only evidence with slide-plus-repetition evidence.')
+c.para('The gate bounds fluent but unsaid output; it cannot stop a substitution that a nearby slide term supports but that the lecturer did not say. That residual risk is the reason the raw text is kept beside every correction and why such edits are counted separately as mis-supported. Terms that a lecturer says but never shows cannot be repaired by design, and the gate ceiling (EDA analysis 6) is reported as the upper limit of the method. Errors that are decoded with high confidence and are in vocabulary are not flagged and lie outside what the method can correct. An ablation compares slide-only evidence with slide-plus-repetition evidence, and an exploratory arm C+N (C with neighboring sentences but no gate) separates the effect of sentence memory from that of the gate; it lies outside the confirmatory family.')
 c.para('LLM correction of recognition output is established {hypo,csgec}, and slide text as recognition context is established {sspeech,mala,slides}; the contribution here is therefore not that slides help recognition. What remains open, to our knowledge, is (i) Arabic–English code-switched university lectures, (ii) an audited apply, suggest or abstain gate with harm metrics, and (iii) the effect on question answering and citations rather than on word error rate alone. faster-whisper returns one hypothesis rather than the N-best list used in {hypo}, so alternatives are the beam output plus three sampled decodes (temperature 0.4–0.8, fixed seeds), generated only for windows that contain weak spans.')
 c.h3('Compared Systems and Hypotheses')
-c.para('Eight systems are compared, each differing from its predecessor by one factor ({T:systems}). Two further baselines bound the comparison from below and above: a deterministic glossary-only replacement without a language model (G), and the larger large-v3-turbo model in 8-bit precision without correction (A-turbo). The glossary in A+ is passed in the recognizer’s initial prompt, ranked by slide frequency and truncated to the 223-token limit of that prompt.')
+c.para('Eight systems are compared ({T:systems}). The chain B, C, E, D adds one factor at a time and carries the main contrasts; A, A+, A-turbo and G are reference baselines. Two further baselines bound the comparison from below and above: a deterministic glossary-only replacement without a language model (G), and the larger large-v3-turbo model in 8-bit precision without correction (A-turbo). The glossary in A+ is passed in the recognizer’s initial prompt, ranked by slide frequency and truncated to the 223-token limit of that prompt.')
 c.table('systems', 'Compared systems', [
  ['System','Description','Contrast it supports'],
  ['A','Whisper, raw output','Baseline'],
@@ -375,23 +385,24 @@ c.table('systems', 'Compared systems', [
  ['D','E plus two or three neighboring sentences','D vs E: sentence memory'],
 ], [1300, 4700, 3360])
 c.bullets([
- '**H1.** D and E outperform A, A+ and B on technical-term accuracy and on question-answering correctness (RQ1). D and E are treated as equivalent if the 95% cluster-bootstrap interval of their difference lies within ±3 points; equivalence is a reportable result.',
+ '**H1.** D and E outperform A, A+, A-turbo, G and B on technical-term accuracy and on question-answering correctness (RQ1). D and E are treated as equivalent if the 95% question-level bootstrap interval of their difference lies within ±3 points; equivalence is a reportable result.',
  '**H2 (safety).** Among applied edits, the harmful share has an exact one-sided 95% upper bound of at most 5% (RQ1).',
- '**H3.** At least 90% of generated claims are supported by the sentence they cite (RQ2).',
+ '**H3.** At least 90% of the claims that carry a citation are supported by the sentence they cite; claim coverage is reported beside it (RQ2).',
  '**H4.** Translating to English does not improve retrieval or answers by the margin defined in {S:bstar} (RQ3); the experiment can reject this.',
 ])
 c.h3('Topic-Coherent Segmentation')
 c.para('Retrieval works on topic segments of sentences. The primary method finds valleys in the cosine similarity between smoothed windows of multilingual sentence embeddings, as in {solb}, selecting minima by depth, and combines them with a slide-change prior: a slide change is a boundary candidate and valleys refine boundaries within a slide. The embedding model is BGE-M3 {bge} (multilingual-e5 {me5} is the alternative), the smoothing window is three sentences and the depth cutoff is tuned on development lectures. TextTiling {tt} with light clitic stripping and C99 {c99} are baselines. Segmentation is evaluated with Pk, WindowDiff and boundary F1 ({T:metrics}); slide boundaries may be hard to beat, and the result is reported either way.')
 c.h3('Language Strategy and the Translation Experiment (B*)')
 c.para('A shared representation of both languages is useful, and multilingual encoders already provide one {bge,me5,labse}. Two points limit a stronger pivot. A Unicode code point identifies a character, not a meaning, so the useful numeric representation is a learned embedding. Translating first can also hide dialect, code-switched terms and the very recognition errors that the correction targets. Whether translating into English helps some tasks is reported in the literature {etx} but is untested for Arabic–English lecture question answering with a small local model, so it is run as experiment B*.')
-c.para('B* uses the same questions in Arabic and English phrasings. Retrieval compares R1 (native multilingual embedding), R2 (Arabic sentences translated to English, then embedded), R3 (R1 on corrected text) and R4 (R2 on corrected text), so that the effect of correction is separated from the effect of translation. Answering compares Q1 (answer directly in the question language), Q2 (translate question and sources to English, answer, return to Arabic) and Q3 (answer in English, then translate). Translation uses NLLB-200 (distilled) or a quantized local model, and back-translation errors on mixed-language terms are counted. Translation is adopted only if it raises recall@3 by at least 5 points over R1, with a lower confidence bound above zero, and keeps the answer latency within 20 seconds per question. With 80–100 test questions, only large differences are detectable, so smaller ones are reported as inconclusive.')
+c.para('B* uses the same questions in Arabic and English phrasings. Retrieval compares R1 (native multilingual embedding), R2 (Arabic sentences translated to English, then embedded), R3 (R1 on corrected text) and R4 (R2 on corrected text), so that the effect of correction is separated from the effect of translation. Answering compares Q1 (answer directly in the question language), Q2 (translate question and sources to English, answer, return to Arabic) and Q3 (answer in English, then translate). Translation uses NLLB-200 (distilled) {nllb} or a quantized local model, and back-translation errors on mixed-language terms are counted. Translation is adopted only if R2 over R1 and R4 over R3 both raise recall@3 by at least 5 points with a lower confidence bound above zero, answer correctness under Q2 or Q3 is not more than 3 points below Q1, and the answer latency stays within 20 seconds per question. The 5-point margin is a threshold of practical relevance and not a detectable effect: at this sample size the minimum detectable difference is much larger, so smaller measured gains are reported as inconclusive and are not evidence for adoption.')
 c.h3('Planner and Skill-Gap Components')
-c.para('The academic planner is plain Python over the study-plan tables (prerequisite expressions, credit limits, offering terms), tested against a hand-written truth table that covers prerequisites, credit limits, offering terms and co-requisites; it proves correctness only on the listed cases. The tutor answers only from retrieved sentences, cites sentence identifiers and withholds claims without a source {rag}.')
+c.para('The academic planner is plain Python over the study-plan tables (prerequisite expressions, credit limits, offering terms), tested against a hand-written truth table that covers prerequisites, credit limits, offering terms and co-requisites; it proves correctness only on the listed cases. The tutor answers only from retrieved sentences, cites sentence identifiers and withholds claims without a source {rag}. Withholding is mechanical: the answer is split into atomic claims, each claim must carry the identifier of a retrieved sentence, and a claim whose identifier is missing or not in the retrieved set is removed before display.')
 c.para('**Skill matching.** Each course outcome in the AAU course descriptions is mapped to ESCO skills {esco} in three steps. A multilingual embedding model proposes the five nearest ESCO skills; two annotators independently select the matching skills (exact or partial); and a third annotator resolves disagreements. The result is the Course_Skill table, with the match type and both annotators’ choices recorded. A student’s skills are the union of the skills of completed courses, which is deterministic. The skills of a career path are the essential ESCO skills of the target occupation; O*NET {onet} supplies English occupation descriptions to cross-check occupations where ESCO coverage is thin. The skill gap is the set difference between path skills and student skills, ranked by the importance of the skill to the occupation and by the number of courses that teach it. Evaluation uses the two target career paths (Data Engineer and MLOps), extended to further ESCO occupations if time allows, with reference gap sets built by two annotators, and reports precision, recall and agreement. ESCO’s Arabic labels are used where present, and the English label is the fallback.')
+c.para('**Student-facing features.** Short quizzes are generated from corrected sentences, each question linked to its source sentence and scored by the citation-precision rule. The roadmap text is a template filled from the gap set and the course catalog, not free generation. Conformance with WCAG 2.2 AA {wcag} is checked on the client by an automated audit and a manual keyboard and contrast pass in Sprint 6. These features support the platform and are not experimental claims.')
 
 # ===== 3.3.14 Tools =====
 start('Tools, Reproducibility and Deployment', 3)
-c.para('The implementation uses Python 3.11 (newer interpreters can lack wheels for the speech and OCR libraries), faster-whisper, FFmpeg, PySceneDetect, EasyOCR (Arabic and English) or Tesseract, python-pptx and PyMuPDF for slide text, sentence-transformers, rank-bm25, SciPy, jiwer, Ragas, FastAPI, PostgreSQL with pgvector, Next.js, Ollama, Docker Compose and pytest. Package versions are pinned in a lock file; model revisions and Ollama model digests are recorded as SHA-256 hashes; seeds are fixed; the CUDA and CTranslate2 versions are logged; and each milestone is tagged in Git. The environment is rebuilt by a documented install script in the project repository.')
+c.para('The implementation uses Python 3.11 (newer interpreters can lack wheels for the speech and OCR libraries), faster-whisper, FFmpeg, PySceneDetect, EasyOCR (Arabic and English) or Tesseract, python-pptx and PyMuPDF for slide text, LibreOffice in headless mode to render PPTX files to PDF so that perceptual hashes can be computed, sentence-transformers, rank-bm25, SciPy, jiwer, Ragas, FastAPI, PostgreSQL with pgvector, Next.js, Ollama, Docker Compose and pytest. Package versions are pinned in a lock file; model revisions and Ollama model digests are recorded as SHA-256 hashes; seeds are fixed; the CUDA and CTranslate2 versions are logged; and each milestone is tagged in Git. The environment is rebuilt by a documented install script in the project repository.')
 c.para('{T:risks} lists the principal risks and the planned response.')
 c.table('risks', 'Risks and responses', [
  ['Risk','Response'],
@@ -413,7 +424,7 @@ last = c.el
 summ = new_p('Heading 2', 'Summary', keep_next=True)
 last.addnext(summ._p)
 c = Cursor(summ._p)
-c.para('The methodology combines CRISP-DM with two-week software sprints. Its research component is an evidence-gated, slide-grounded correction of Arabic–English lecture transcripts, evaluated on lecture-level, lecturer-grouped splits with cluster-aware statistics, blind annotation and an exact safety bound. The architecture, pipeline, data dictionary, ethics and retention rules, and metric definitions are fixed here, so Graduation Project 2 can proceed directly to implementation and evaluation.')
+c.para('The methodology combines CRISP-DM with two-week software sprints. Its research component is an evidence-gated, slide-grounded correction of Arabic–English lecture transcripts, evaluated on lecture-level, lecturer-grouped splits with conditional, lecture-stratified statistics, blind annotation and an exact safety bound. The architecture, pipeline, data dictionary, ethics and retention rules, and metric definitions are fixed here, so Graduation Project 2 can proceed directly to implementation and evaluation.')
 
 # ===== REFERENCES =====
 cur = Cursor(rf)
@@ -423,7 +434,26 @@ for n, k in enumerate(ORDER, 1):
 # ===== ABBREVIATIONS: union of the draft's list and the Chapter 3 list =====
 ab = D.tables[1]; cur_ab = {r.cells[0].text.strip(): r.cells[1].text.strip() for r in ab.rows[1:]}
 mine = dict(abbr)
-cur_ab.update(mine); items = sorted(cur_ab.items(), key=lambda kv: kv[0].lower().replace('*', ''))
+cur_ab.update(mine)
+import re as _re
+_W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+_txt = []
+for _p in D.element.body.iter(_W + 'p'):
+    if any(a is ab._tbl for a in _p.iterancestors()): continue
+    _txt.append(''.join(t.text or '' for t in _p.iter(_W + 't')))
+_txt = '\n'.join(_txt)
+def _used(k): return _re.search(r'(?<![A-Za-z0-9])' + _re.escape(k) + r'(?![A-Za-z])', _txt) is not None
+for k, v in {'CC BY': 'Creative Commons Attribution license', 'Q&A': 'Questions and answers', 'AR/EN': 'Arabic/English', 'W3C': 'World Wide Web Consortium'}.items():
+    if _used(k) and k not in cur_ab: cur_ab[k] = v; print('abbr added', k)
+for k in [k for k in cur_ab if not _used(k)]:
+    print('abbr dropped (unused)', k); del cur_ab[k]
+items = sorted(cur_ab.items(), key=lambda kv: kv[0].lower().replace('*', ''))
+# full cell borders so adjacent rows never merge visually
+from docx.oxml import parse_xml
+from docx.oxml.ns import nsdecls
+_pr = ab._tbl.tblPr
+for _b in _pr.findall(_W + 'tblBorders'): _pr.remove(_b)
+_pr.append(parse_xml('<w:tblBorders %s>' % nsdecls('w') + ''.join('<w:%s w:val="single" w:sz="4" w:space="0" w:color="808080"/>' % e for e in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV')) + '</w:tblBorders>'))
 while len(ab.rows) < 1 + len(items): ab._tbl.append(copy.deepcopy(ab.rows[-1]._tr))
 while len(ab.rows) > 1 + len(items): ab._tbl.remove(ab.rows[-1]._tr)
 for r, (k, v) in zip(ab.rows[1:], items):
