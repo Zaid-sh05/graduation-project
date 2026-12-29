@@ -53,11 +53,12 @@ if __name__ == '__main__':
     wins = json.load(open(f'{ROOT}/gold/windows.json'))['windows']; skip_llm = '--no-llm' in sys.argv
     VIDS = next((a.split('=')[1].split(',') for a in sys.argv if a.startswith('--v=')), ['v1', 'v2', 'v3']); LIM = next((int(a.split('=')[1]) for a in sys.argv if a.startswith('--limit=')), None)
     for v in VIDS:
-        R = rows(v)[:LIM]; O = ocr(v); res = {'edits': []}; ed = res['edits']
+        R = rows_orig(v)[:LIM]; O = ocr(v); res = {'edits': []}; ed = res['edits']
         res['A'] = {'text': ' '.join(r['whisper_medium'] for r in R), 'rows': [r['whisper_medium'] for r in R]}
         gl = glossary(O); res['glossary'] = gl
-        res['A+'] = {'text': whisper_plus(v, 'Lecture terms: ' + ', '.join(gl[:70]) + '.', wins[v])}
-        for t in TAUS:   # G: deterministic glossary replacement, no LLM
+        MODEL = os.environ.get('GP_MODEL'); TAG = os.environ.get('GP_TAG', 'alt')
+        if not MODEL: res['A+'] = {'text': whisper_plus(v, 'Lecture terms: ' + ', '.join(gl[:70]) + '.', wins[v])}
+        for t in (TAUS if not MODEL else ()):   # G: deterministic glossary replacement, no LLM
             out = []
             for k, r in enumerate(R, 1):
                 ws = []
@@ -83,5 +84,5 @@ if __name__ == '__main__':
             for name, src in (('B', B), ('C', C)):    # unfiltered edits for the harm audit
                 for k in range(len(R)):
                     if norm(src[k]) != norm(R[k]['whisper_medium']): ed.append(dict(sys=name, tau=None, row=k + 1, orig=R[k]['whisper_medium'], new=src[k], tier=0, applied=True, reason='ungated'))
-        json.dump(res, open(f'{ROOT}/runs/{v}{"_smoke" if LIM else ""}.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+        json.dump(res, open(f'{ROOT}/runs/{v}{"_smoke" if LIM else ""}{("_" + TAG) if MODEL else ""}.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
         res['rejected_translations'] = TRANSLATED[0]; print(v, 'done; edits', len(ed), 'rejected_translations', TRANSLATED[0], flush=True)

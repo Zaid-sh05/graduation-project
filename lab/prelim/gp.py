@@ -8,7 +8,11 @@ def norm(t):
     t = re.sub('[إأآٱ]', 'ا', t).replace('ى', 'ي').replace('ة', 'ه')
     t = re.sub(r'[^\w\s]', ' ', t.lower())
     return re.sub(r'\s+', ' ', t).strip()
-def toks(t): return norm(t).split()
+_SPLIT = re.compile(r'(?<=[\u0600-\u06FF])(?=[A-Za-z0-9])|(?<=[A-Za-z0-9])(?=[\u0600-\u06FF])')
+def toks(t):
+    """Tokens for metrics: split at Arabic/Latin boundaries and ignore the article 'al' written before a Latin term (applies to gold and system alike)."""
+    w = _SPLIT.sub(' ', norm(t)).split()
+    return [x for i, x in enumerate(w) if not (x == 'ال' and i + 1 < len(w) and LAT.search(w[i + 1]))]
 _A2L = dict(zip('بتثجحخدذرزسشصضطظغفقكلمنه', 'btsgh' + 'kddrzssstdz' + 'gfkklmnh'))
 _A2L.update({'ث': 's', 'ج': 'g', 'ح': 'h', 'خ': 'k', 'ز': 'z', 'ظ': 'z', 'ط': 't', 'ض': 'd', 'ذ': 'd', 'ص': 's', 'ش': 's'})
 def skel(w):
@@ -33,6 +37,8 @@ def sdist(a, b):
     return 1.0 if not sa or not sb else lev(sa, sb) / max(len(sa), len(sb))
 def rows(v):
     with open(f'{ROOT}/gold/{v}_gold.csv', encoding='utf-8-sig') as f: return list(csv.DictReader(f))
+def rows_orig(v):
+    with open(f'{ROOT}/gold/orig/{v}_gold.csv', encoding='utf-8-sig') as f: return list(csv.DictReader(f))
 def ocr(v): return json.load(open(f'{ROOT}/slides/{v}_ocr.json', encoding='utf8'))
 def slide_text(o, a, b, minconf=0.4):
     return ' '.join(i['text'] for fr in o if a - 10 <= fr['t'] <= b + 5 for i in fr['items'] if i['conf'] >= minconf)
@@ -41,7 +47,7 @@ STOP = set("the and with for are was were this that from have has had not you yo
 def glossary(o, maxw=110):
     c = collections.Counter(w.lower() for fr in o for i in fr['items'] if i['conf'] >= 0.5 for w in re.findall(r"[A-Za-z][A-Za-z\-']{2,}", i['text']))
     return [w for w, _ in c.most_common() if w not in STOP][:maxw]
-def chat(msg, system, model='qwen3:4b-instruct-2507-q4_K_M', n=220):
+def chat(msg, system, model=os.environ.get('GP_MODEL', 'qwen3:4b-instruct-2507-q4_K_M'), n=220):
     body = {'model': model, 'stream': False, 'keep_alive': '10m', 'options': {'temperature': 0, 'seed': 0, 'num_predict': n},
             'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': msg}]}
     r = urllib.request.Request('http://localhost:11434/api/chat', json.dumps(body).encode(), {'Content-Type': 'application/json'})

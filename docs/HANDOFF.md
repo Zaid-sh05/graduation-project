@@ -62,3 +62,14 @@ Scripts: `lab/prelim/` (copy to `C:\GP-Lab`, same layout as `lab/README.md`). Or
 - Descriptive finding (no gold needed): with the 4B model the gate applies almost nothing (1 of 31 proposed edits in E@0.3); most proposed edits are Arabic-to-Arabic rewrites with no Latin term, which the gate abstains on. The 4B model also translated Arabic into English until the prompt forbade it (outputs are now checked; 2 rejected across all 208 rows).
 - Not yet done: a 7B model arm (qwen2.5:7b, fits only if peak VRAM <= 5.5 GB), A-turbo arm, sampled-decode disagreement for weak spans, perceptual-hash slide alignment (time-window alignment is used because no slide files exist for these videos).
 - Do not commit: `gold/`, `runs/`, `slides/`, `videos/` (lecture content).
+
+## Preliminary results on v1 + v2 (2026-12-29) — indicative only
+
+Gold: v1 corrected by Hesham, v2 by Ibraheem; v3 (Zaid) still pending. Aggregates are in `lab/results/` (no transcripts). Scripts in `lab/prelim/` (`python evaluate.py v1,v2 [tag]`, `python bstar.py gold`).
+
+- Raw Whisper medium (A): WER 0.214, term-error rate 0.504 over 123 gold Latin terms (124 rows, two lecturers).
+- qwen3 4B (B, C) does not change WER or term errors measurably; the gate (E, D) applies 1 edit. qwen2.5 7B (peak whole-GPU memory 4.1 GB, within the 5.5 GB limit): ungated B/C make 61-74 edits with 15-20% harmful; gated E/D apply 1-4 edits, none harmful, term-error rate 0.504 -> 0.463 at tau 0.4 (at most a few terms; not significant).
+- G (glossary replacement, no LLM) lowers term errors (0.341 at tau 0.3) but 53% of its edits are harmful. A+ (glossary prompt) helps v1 (term errors 0.529 -> 0.265) and hurts v2 (0.381 -> 0.476, ~68 words dropped).
+- B* on gold rows with 24 draft questions per language: recall@3 R1 0.67 / R2 0.75 (ar), 0.58 / 0.62 (en). One or two questions of difference; inconclusive under the pre-set rule (5 points with a positive lower bound).
+- Caveats: gold was post-edited from the Whisper medium output (favors A); only two lecturers; questions are drafts written from the same text (need independent review); metrics normalize at script boundaries and ignore the article before a Latin term.
+- Open: v3 gold, review of v1 gold (residual "ديتا" in rows 49, 52, 64, 66; row 2 changed to "اهلا بكم يا شباب"), independent questions, A-turbo arm.
