@@ -80,11 +80,11 @@ def CAP(label, key_n, text, keepnext=False):
     emit('<w:p><w:pPr><w:pStyle w:val="Caption"/>%s<w:jc w:val="%s"/></w:pPr><w:r><w:rPr><w:color w:val="000000"/></w:rPr><w:t xml:space="preserve">%s </w:t></w:r>'
          '<w:fldSimple w:instr=" SEQ %s \\* ARABIC "><w:r><w:rPr><w:noProof/></w:rPr><w:t>%d</w:t></w:r></w:fldSimple>'
          '<w:r><w:rPr><w:color w:val="000000"/></w:rPr><w:t xml:space="preserve">: %s</w:t></w:r></w:p>' % (kn, 'left' if label == 'Table' else 'center', label, label, key_n, escape(text)))
-def cell(w, text, head, last_row, keep=False):
+def cell(w, text, head, last_row, keep=False, sz=19):
     fill = 'D9D9D9' if head else 'FFFFFF'
     b = '<w:b/>' if head else ''
     kn = '<w:keepNext/>' if keep else ''
-    paras = runs_xml(fmt(text), '<w:sz w:val="19"/>'.replace('<w:sz', '<w:sz')) 
+    paras = runs_xml(fmt(text), '<w:sz w:val="%d"/>' % sz) 
     paras = paras.replace('<w:color w:val="000000"/>', b + '<w:color w:val="000000"/>')
     bd = ''.join('<w:%s w:val="single" w:sz="4" w:space="0" w:color="000000"/>' % s for s in ('top', 'left', 'bottom', 'right'))
     return ('<w:tc><w:tcPr><w:tcW w:w="%d" w:type="dxa"/><w:tcBorders>%s</w:tcBorders><w:shd w:val="clear" w:color="auto" w:fill="%s"/>'
@@ -96,7 +96,7 @@ def TABLE(key, caption, widths, rows):
     x = '<w:tbl %s><w:tblPr><w:tblW w:w="%d" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>%s</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>%s</w:tblGrid>' % (
         nsdecls('w'), sum(widths), bd, ''.join('<w:gridCol w:w="%d"/>' % w for w in widths))
     for i, r in enumerate(rows):
-        x += '<w:tr><w:trPr><w:cantSplit/>%s<w:jc w:val="center"/></w:trPr>%s</w:tr>' % ('<w:tblHeader/>' if i == 0 else '', ''.join(cell(w, t, i == 0, i == len(rows) - 1, i < 2) for w, t in zip(widths, r)))
+        x += '<w:tr><w:trPr><w:cantSplit/>%s<w:jc w:val="center"/></w:trPr>%s</w:tr>' % ('<w:tblHeader/>' if i == 0 else '', ''.join(cell(w, t, i == 0, i == len(rows) - 1, i < 2, 16 if len(widths) > 5 else 19) for w, t in zip(widths, r)))
     x += '</w:tbl>'
     emit(x); emit('<w:p><w:pPr><w:spacing w:after="0"/></w:pPr></w:p>')
 def FIGURE(key, caption, path, width_cm):
