@@ -55,7 +55,7 @@ lanes = [
    (dt.date(2027,1,1), dt.date(2027,1,4), 'New literature: simulation-based learning,\npredict-observe-explain, skill-gap, degree planning'),
    (dt.date(2027,1,5), dt.date(2027,1,9), 'Defense slides, Q&A prep')]),
  ('Hesham\nForms and reports', '#f3e8fd', '#5b2a8f', [
-   (dt.date(2027,1,1), dt.date(2027,1,3), 'Supervisor meeting; Form 01/02\nobjectives (if approved)'),
+   (dt.date(2027,1,1), dt.date(2027,1,3), 'Re-fill Form 01/02\nobjectives for new scope'),
    (dt.date(2027,1,3), dt.date(2027,1,5), 'Consistency check Ch1-3,\nreferences, numbering'),
    (dt.date(2027,1,5), dt.date(2027,1,9), 'Reports 3 and 4; rehearsal log')]),
 ]
@@ -69,13 +69,13 @@ for i, (name, fc, ec, items) in enumerate(lanes):
         ax.text((px(a) + px(b)) / 2, yy + (RH - 0.08) / 2, t, ha='center', va='center', fontsize=7.4, color=K, linespacing=1.2, zorder=3)
 # milestones
 bot = y0 + len(lanes) * RH
-ms = [(dt.date(2026,12,31), 'Decision O-B', '#1c3d8f'), (dt.date(2027,1,2), 'Supervisor\nsign-off needed', '#9a4a10'),
+ms = [(dt.date(2026,12,31), 'Decision O-B', '#1c3d8f'), (dt.date(2027,1,2), 'Supervisor reads\nthe brief', '#9a4a10'),
       (dt.date(2027,1,4), 'Report freeze', '#8a1c1c'), (dt.date(2027,1,9), 'Defense', '#8a1c1c')]
 for d, t, c in ms:
     x = px(d) + (0 if d != dt.date(2027,1,9) else cw / 2) + (cw / 2 if d != dt.date(2027,1,9) else 0)
     ax.plot([x, x], [top + 0.42, bot], color=c, lw=1.4, ls='--', zorder=1)
     ax.text(x, bot + 0.3, t, ha='center', va='center', fontsize=8, fontweight='bold', color=c, linespacing=1.15)
-ax.text(0.3, bot + 0.95, 'Planned dates are the team\'s proposal, not supervisor-imposed. Edits to filed forms and the change of scope need supervisor approval before they are made.\n'
+ax.text(0.3, bot + 0.95, 'The supervisor agreed to the change of scope. Planned dates are the team\'s proposal, not supervisor-imposed.\n'
         'Full prototype vertical slice (S1-S7) is estimated at about 20 person-days, which does not fit the 9 days left: see docs/pivot-architecture-v2.md, sections 5.2 and 6.',
         fontsize=7.8, color=G, va='top', style='italic', linespacing=1.4)
 fig.savefig('docs/Workflow.png', facecolor='white', bbox_inches='tight', pad_inches=0.25); print('ok')

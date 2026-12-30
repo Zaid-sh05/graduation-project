@@ -1,24 +1,32 @@
-# Murshidi AI — مرشدي
+# Murshidi-AI — مرشدي
 
-**Bridging the gap between academia and real world.**
-منصة ذكية للتخطيط الأكاديمي وفهم المحاضرات وتوجيه المسارات المهنية.
+**Bridging The Gap Between Academia And Real World**
+نجسّر الفجوة بين ما يُدرَّس في الجامعة وما تطلبه الشركات.
 
 Graduation project — B.Sc. Data Science & Artificial Intelligence, Amman Arab University (2026/2027).
 Supervisor: Dr. Hossam Almahasneh.
 
-## What it does
+## The idea
 
-A bilingual (Arabic/English) web platform that connects what a student studied, what they understood, and what the job market needs:
+IT graduates meet a gap between lecture slides and real company problems. Murshidi-AI turns every topic a student studies into hands-on practice, then into a company-style problem, and records the evidence as skills:
+
+```
+Topic intake  ->  Simulation lab  ->  Company task  ->  Skill ledger  ->  Career Pathfinder
+(course +         (chat-style shell,   (same lab, hidden   (levels only where   (readiness shown
+ slide range)      parameters you       scenarios, graded   evidence exists)     with coverage)
+                   change and observe)  by criteria)
+```
 
 | Module | Purpose |
 |---|---|
-| Academic planner | Rule-based prerequisite checks and "what if" simulations |
-| Lecture intelligence | Speech-to-text + slide OCR into time-stamped, sourced summaries |
-| Learning assistant | RAG over course material, with topic-level quizzes |
-| Career Pathfinder | Skill-gap analysis against ESCO / O*NET |
-| Voice assistant (optional) | Hands-free page navigation for accessibility |
+| Academic Advising | Rule-based prerequisite checks and What-If simulation. Deterministic: no generative AI writes here. |
+| Topic intake (Stage 1) | Student enters a course and slide range; a rule-based classifier maps it to concepts. |
+| Simulation lab (Stage 2) | Six parameterized labs: cluster failover, neural network, convolution, RNN hidden state, text understanding, decision tree. |
+| Company tasks (Stage 3) | Kaggle- and Hugging Face-style problems on synthetic data, graded by fixed criteria. |
+| Career Pathfinder | Skill-gap view against career paths; a skill shows a level only when the ledger holds evidence. |
 
-Design principle: deterministic academic rules are kept separate from AI-generated text, and every generated output points to its source.
+Version 1 targets IT students (AI, Data Science, CS). Other majors are a V2 extension through data, not code.
+Retired from the earlier direction: lecture video slicing, lecture speech-to-text, static quizzes (kept in `OLD MURSHIDI/`).
 
 ## Team
 
@@ -32,11 +40,16 @@ Design principle: deterministic academic rules are kept separate from AI-generat
 ## Repository layout
 
 ```
-docs/                                 Committee proposal and independent advisory-board report
-filled-reports/                       Completed, submitted reports
-raw-reports-and-weekly-followup/      Drafts and weekly follow-up forms
-prototype/                            React + TypeScript + Vite demo (static demo data)
+docs/                                 Current design, workflow, project summary, supervisor brief
+report/                               Official GP1 template (new chapters are written from it)
+filled-reports/                       Updated forms and reports (the earlier versions are in OLD MURSHIDI/)
+raw-reports-and-weekly-followup/      Blank forms
+prototype/                            React + TypeScript + Vite demo (sample data only)
+tools/                                Scripts that fill forms and build figures
+OLD MURSHIDI/                         Everything from the earlier lecture-pipeline direction
 ```
+
+Start with `docs/pivot-architecture-v2.md` (full design) and `docs/WORKFLOW.md` (plan to the 9 January 2027 defense).
 
 ## Run the prototype
 
@@ -47,8 +60,9 @@ npm run dev      # http://localhost:3000
 npm run build
 ```
 
-The prototype is a demo with sample data only. It does not perform official registration or graduation-eligibility checks.
+The prototype is a demo with sample data only. It still shows the earlier pages; moving it to the new design follows section 6 of the design document. It does not perform official registration or graduation-eligibility checks.
 
 ## Status
 
-Prototype stage. See `docs/` for the proposal and the advisory recommendations.
+Graduation Project 1 (this semester): Introduction, Related Works, Methodology, rewritten around the new direction; defense 2027-01-09.
+Graduation Project 2 (second semester): implementation, Results, Conclusion.
