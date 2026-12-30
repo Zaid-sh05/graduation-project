@@ -1,6 +1,6 @@
 # Murshidi AI — مرشدي
 
-**An intelligent platform for academic planning, lecture understanding, and career guidance.**
+**Bridging the gap between academia and real world.**
 منصة ذكية للتخطيط الأكاديمي وفهم المحاضرات وتوجيه المسارات المهنية.
 
 Graduation project — B.Sc. Data Science & Artificial Intelligence, Amman Arab University (2026/2027).
